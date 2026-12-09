@@ -1,0 +1,32 @@
+{
+    "name": "fft-complexity-lean",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "remoteUser": "vscode",
+    "forwardPorts": [8000],
+    "portsAttributes": {
+        "8000": {
+            "label": "Integrated documentation"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "rust-lang.rust-analyzer",
+                "leanprover.lean4",
+                "tamasfe.even-better-toml",
+                "James-Yu.latex-workshop"
+            ],
+            "settings": {
+                "files.watcherExclude": {
+                    "**/target/**": true,
+                    "**/.lake/**": true,
+                    "**/build/**": true,
+                    "**/dist/**": true
+                },
+                "latex-workshop.latex.autoBuild.run": "never"
+            }
+        }
+    }
+}

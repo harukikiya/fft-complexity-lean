@@ -1,0 +1,29 @@
+# Lake パッケージ名。
+# docbuild/lakefile.toml から親プロジェクトを参照するときにも使う。
+name = "fft-study"
+version = "0.1.0"
+
+# 引数なしの lake build でビルドする既定対象。
+defaultTargets = ["FftStudy"]
+
+[leanOptions]
+# 関数型の矢印を見やすく表示する。
+pp.unicode.fun = true
+
+# 暗黙の変数宣言を制限し、定義や定理の誤記を見つけやすくする。
+relaxedAutoImplicit = false
+
+# mathlib の プロジェクトテンプレートに倣ったインスタンス探索の制限。
+maxSynthPendingDepth = 3
+
+# mathlib を依存関係として追加する。
+# Lean、mathlib、doc-gen4 は対応する版を組み合わせる。
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# 自分たちの Lean ライブラリ。
+# FftStudy.lean と FftStudy/ 以下が対象になる。
+[[lean_lib]]
+name = "FftStudy"

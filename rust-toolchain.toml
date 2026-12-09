@@ -1,0 +1,12 @@
+# rustup がこのディレクトリで使う Rust を決定する。
+# Lean における lean-toolchain に相当する設定。
+[toolchain]
+
+# stable という変動する名前ではなく、動作確認した版を指定する。
+channel = "1.100.0"
+
+# 必要なコンポーネントだけを導入する。
+profile = "minimal"
+
+# コード整形、静的検査、エディタ支援に使う。
+components = ["rustfmt", "clippy", "rust-analyzer"]

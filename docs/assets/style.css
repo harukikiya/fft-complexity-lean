@@ -1,0 +1,91 @@
+:root {
+  --background: #fcfcfc;
+  --text: #282828;
+  --muted: #646464;
+  --accent: #5f6f43;
+  --line: #cdcdcd;
+  --code-background: #f0f0ed;
+}
+
+html {
+  background: var(--background);
+  color: var(--text);
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  font-family:
+    "Helvetica Neue",
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    "Noto Sans CJK JP",
+    sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+code {
+  padding: 0.1em 0.3em;
+  background: var(--code-background);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--code-background);
+}
+
+pre code {
+  padding: 0;
+}
+
+#TOC {
+  margin: 2rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.math.display {
+  overflow-x: auto;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1.5rem 1rem;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+# パッケージ名にハイフンを使う。
+# Rust ソースからは fft_study というクレート名で読み込む。
+name = "fft-study"
+version = "0.1.0"
+
+# Rust 2024 edition を使う。
+edition = "2024"
+
+# このクレートが必要とする最低 Rust バージョン。
+# rust-toolchain.toml が実際の開発用バージョンを固定する。
+rust-version = "1.100"
+
+description = "Leaning Fourier transforms through Rust implementations and Lean proofs"
+
+# ユニット 0 では外部クレートを使わない。
+# DFT に入るときに num-complex をここへ追加する。
+[dependencies]

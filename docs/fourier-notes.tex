@@ -1,0 +1,60 @@
+% LuaLaTeX で PDF を組版し、Pandoc で HTML にも変換する。
+% HTML との互換性を保つため、最小は標準的な amsmath 環境を中心に使う。
+\documentclass[11pt, a4paper]{ltjsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+
+\title{フーリエ変換学習ノート}
+\author{FFT Complexity Lean}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{このノートについて}
+
+このノートは、フーリエ変換の数学、Rust による実装、Lean 4 による形式化を
+対応づけるための学習記録である。
+
+各単元では、次の三つを区別する。
+
+\begin{itemize}
+    \item 手計算や数学的な証明で示したこと
+    \item Rust のテストや数値実験で確認したこと
+    \item Lean で形式的に証明したこと
+\end{itemize}
+
+数値実験が成功したことと、一般的な命題が証明できたことは、
+同じ意味ではない。
+
+\section{Rust と Lean の整数の違い}
+
+環境構築の確認として、整数の二乗を Rust と Lean に実装した。
+
+数学上の写像は、
+\begin{equation}
+    \operatorname{square}(x) = x^{2}
+\end{equation}
+である。
+
+Lean では \(x \in \mathbb{Z}\) を使うため、任意の整数について
+\begin{equation}
+    \forall x \in \mathbb{Z}, \qquad 0 \leq \operatorname{square}(x)
+\end{equation}
+を証明できる。
+
+一方、Rust の \texttt{i64} は有限範囲の整数型である。
+したがって、オーバーフローする場合まで含めて、
+Lean の数学上の整数と同じ仕様だとは見なせない。
+
+\section{次の単元に向けて}
+
+次は \(N=4\) の離散フーリエ変換を手計算する。
+その結果を Rust のテストの期待値に使い、
+実装と手計算が一致することを確認する。
+
+\end{document}

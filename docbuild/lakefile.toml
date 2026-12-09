@@ -1,0 +1,24 @@
+# Lean ソースのドキュメント生成だけを担当する Lake プロジェクト。
+# 本体の依存関係と doc-gen4 を分離するため、親プロジェクトとは別にする。
+name = "docbuild"
+version = "0.1.0"
+
+# doc-gen4 公式の推奨構成に合わせる。
+reservoir = false
+
+# mathlib などの依存関係を親プロジェクトと共有し、
+# 同じパッケージを二重に取得・ビルドしないようにする。
+packagesDir = "../.lake/packages"
+
+# doc-gen4 は Lean のバージョンに対応させる。
+# 今回は lean-toolchain と mathlib に合わせて v4.36.0 に固定する。
+[[require]]
+scope = "leanprover"
+name = "doc-gen4"
+rev = "v4.36.0"
+
+# ドキュメントを生成したい親プロジェクトを path 依存として読み込む。
+# name は親の lakefile.toml にあるパッケージ名と一致させる。
+[[require]]
+name = "fft-study"
+path = "../"

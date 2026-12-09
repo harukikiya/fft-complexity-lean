@@ -1,0 +1,18 @@
+# Rust のコンパイル結果と cargo doc の HTML。
+/target/
+
+# 親 Lean プロジェクトの依存関係とビルド成果物。
+/.lake/
+
+# doc-gen4 用の入れ子プロジェクトの成果物。
+/docbuild/.lake/
+
+# LaTeX・Pandoc の中間成果物と最終成果物。
+/build/
+
+# Rust・Lean・LaTeX・トップページを統合した公開サイト。
+# Git へは登録せず、GitHub Actions の artifact として公開する。
+/dist/
+
+# macOS のメタデータ。
+.DS_Store

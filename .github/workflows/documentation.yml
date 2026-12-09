@@ -1,0 +1,81 @@
+name: Build and publish documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+        with:
+          # doc-gen4 の source link 用に履歴を取得する。
+          fetch-depth: 0
+      - name: Install the pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 \
+            --profile minimal \
+            --component rustfmt,clippy,rust-analyzer
+      
+      - name: Install LaTeX, Pandoc, and native build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y -no-install-recommends \
+            build-essential \
+            python3 \
+            latexmk \
+            texlive-luatex \
+            texlive-lang-japanese \
+            texlive-latex-recommended \
+            pandoc
+
+      - name: Install Lean and build the project
+        uses: leanprover/lean-action@v1
+
+      - name: Prepare doc-gen4
+        run: make setup-doc
+
+      - name: Test the code and assemble the site
+        run: make ci DOCGENSRC=github
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the integrated site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    # main 以外から手動実行した場合は、ビルドだけで公開しない。
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{steps.deployment.outputs.page_url}}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
