@@ -15,7 +15,9 @@ packagesDir = "../.lake/packages"
 [[require]]
 scope = "leanprover"
 name = "doc-gen4"
-rev = "v4.36.0"
+# v4.36.0 タグには srcUri.github のスケジューリング問題が残っている。
+# Lean 4.36.0 のまま利用できる、PR #435 の修正済みマージコミットを固定する。
+rev = "3d5648598d9aa8c0251650e980cae4612f67a936"
 
 # ドキュメントを生成したい親プロジェクトを path 依存として読み込む。
 # name は親の lakefile.toml にあるパッケージ名と一致させる。
