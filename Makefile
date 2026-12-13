@@ -65,10 +65,10 @@ docs-lean:
 docs-notes-pdf:
 > mkdir -p "$(PDF_DIR)"
 > cd docs && latexmk -lualatex \
-	-interaction=nonstpmode \
-	-halt-on-error \
-	-outdir=../$(PDF_DIR) \
-	$(NOTES).tex
+> 	-interaction=nonstopmode \
+> 	-halt-on-error \
+> 	-outdir=../$(PDF_DIR) \
+> 	$(NOTES).tex
 
 # 同じ LaTeX ソースを Pandoc で HTML に変換する。
 # HTML で使用する MathJax のバージョンを固定する。
